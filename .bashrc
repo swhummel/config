@@ -22,7 +22,7 @@ export CLEARCASE_AVOBS="/vobs/PIS /vobs/TcmsGenSw /vobs/tisc_ccu-c /vobs/tisc_pc
 export QMAKESPEC=linux-i586-g++
 #export QMAKESPEC=linux-g++
 export GREP_OPTIONS='--color=auto'
-export GREP_COLOR='mt=07;38;5;012'    # light blue invers
+export GREP_COLORS='mt=07;38;5;012'
 
 test -z "${LESS/*-R*/}" || export LESS="$LESS -R"
 test -z "${LS_OPTIONS}" && export LS_OPTIONS='--color=auto'
