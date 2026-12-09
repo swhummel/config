@@ -7,10 +7,11 @@ fi
 tmux new-session 'work' \; \
     new  -n mdt \; \
     neww -n build \; \
-    neww -n copilot \; \
+    neww -n ki \; \
     neww -n scr2 \; \
     neww -n src3 \; \
     neww -n notes \; \
+    neww -n local \; \
     selectw -t 0 \; \
     send-keys 'sudo su -' C-m \; \
     send-keys "cd '$VIEW'" C-m \; \
@@ -24,7 +25,7 @@ tmux new-session 'work' \; \
     selectw -t 2 \; \
     send-keys "cd '$VIEW'" C-m \; \
     send-keys 's' C-m \; \
-    send-keys 'copilot' C-m \; \
+    send-keys 'opencode' C-m \; \
     selectw -t 3 \; \
     send-keys "cd '$VIEW'" C-m \; \
     send-keys 's' C-m \; \
@@ -35,4 +36,6 @@ tmux new-session 'work' \; \
     selectw -t 5 \; \
     send-keys 'sudo su -' C-m \; \
     send-keys 'safe_vim_open.sh /root/currentSprint.txt' C-m \; \
-    selectw -t 1
+    selectw -t 6 \; \
+    send-keys 'sync_time.sh' C-m \; \
+    selectw -t 2

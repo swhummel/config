@@ -14,6 +14,7 @@ test -e ~/.multibuild-completion.bash && . ~/.multibuild-completion.bash
 
 export PATH=~/bin/:${PATH}
 export PATH=$PATH:/sbin
+export PATH=$PATH:$HOME/.local/bin
 
 export CLEARCASE_CMNT_PN=~/.cc_comment_cache
 #export CLEARCASE_AVOBS="/vobs/PIS /vobs/TcmsGenSw /vobs/tisc_pos"
