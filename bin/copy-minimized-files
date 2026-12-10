@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+source_dir="$HOME/work/minimizing_files"
+
+if [[ ! -d "$source_dir" ]]; then
+    printf 'Minimized files directory not found: %s\n' "$source_dir" >&2
+    exit 1
+fi
+
+if ! repo_root=$(git -C "$PWD" rev-parse --show-toplevel 2>/dev/null); then
+    printf 'Run this command from inside a Git repository.\n' >&2
+    exit 1
+fi
+
+mapfile -d '' -t files < <(find "$source_dir" -type f -name '*.MINIMIZED' -print0)
+
+if ((${#files[@]} == 0)); then
+    printf 'No *.MINIMIZED files found in %s\n' "$source_dir" >&2
+    exit 1
+fi
+
+for source_file in "${files[@]}"; do
+    relative_path=${source_file#"$source_dir"/}
+    destination="$repo_root/${relative_path%.MINIMIZED}"
+    mkdir -p -- "$(dirname "$destination")"
+    cp -p -- "$source_file" "$destination"
+    printf 'Copied %s\n' "${destination#"$repo_root"/}"
+done
