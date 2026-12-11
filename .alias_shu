@@ -166,11 +166,13 @@ if [ -f /usr/share/bash-completion/completions/git ]; then
     source /usr/share/bash-completion/completions/git
 fi
 
-# Completion für g
-if type __git_complete >/dev/null 2>&1; then
-    complete -r g 2>/dev/null
-        __git_complete g git
+# Reuse the installed Git completion for the timed wrapper.
+complete -r g 2>/dev/null
+_git_completion=$(complete -p git 2>/dev/null)
+if [[ -n $_git_completion ]]; then
+    eval "${_git_completion% git} g"
 fi
+unset _git_completion
 
 g() {
     local logfile="$HOME/git_performance.log"
