@@ -100,6 +100,11 @@ else
   PS1_color_n='\[\e]0;\w\a\]\[\e[31m\]\u@\h:\[\e[33m\]\w\[\e[32m\]$(__git_ps1 " (%s)")\[\e[0m\]\n$ '
 fi
 # =~ is regex and excepts xterm-256color etc.
+# Fall back when Ghostty's terminfo entry is unavailable.
+if [[ ${TERM-} == xterm-ghostty ]] && ! infocmp -x "$TERM" >/dev/null 2>&1; then
+    export TERM=xterm-256color
+fi
+
 if [[ "$TERM" =~ "xterm" || "$TERM" =~ color || "$TERM" = "rxvt-cygwin-native" ]] ; then
     [ "${BASH_VERSINFO[0]}" -ge "4" ] && PS1=$PS1_color
     # comment out next line to get monochrome propmt on bash-3.
