@@ -6,6 +6,8 @@ alias .2='cd ../..'
 alias .3='cd ../../..'
 alias .4='cd ../../../..'
 
+alias oc='opencode'
+
 # cleartool stuff: checkout no-comments, ls checkouts, ls private files, create view, show version tree
 alias cleartool='export LANG=POSIX;export LC_ALL=POSIX;/opt/rational/clearcase/bin/cleartool'
 alias ct='cleartool'
